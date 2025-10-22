@@ -1,28 +1,30 @@
-🚀 Selenium TestNG Automation Framework
+# 🚀  TodoMVC Automation Project (Selenium + TestNG + POM)
 
-📋 Description du projet
+## 📋 Description
 
-Ce projet est un framework d’automatisation de tests fonctionnels développé avec Selenium WebDriver et TestNG, visant à valider le bon fonctionnement d’une application web React ToDo App.
+Ce projet est un framework d’automatisation de tests fonctionnels développé avec Selenium WebDriver et TestNG, visant à valider le bon fonctionnement d’une application web React ToDo App [TodoMVC Angular](https://todomvc.com/examples/angular/dist/browser/#/all).
 
 Les tests simulent des interactions utilisateur réelles (ajout, suppression, sélection de tâches) et vérifient que le comportement de l’application est conforme aux attentes.
 
-L’architecture repose sur le Page Object Model (POM), garantissant lisibilité, modularité et maintenabilité du code. Cette approche facilite l’intégration continue (CI/CD) et rend le framework évolutif et robuste.
+L’objectif est de démontrer une architecture de test moderne, maintenable et extensible, basée sur Maven.
+---
 
-🎬 Démo
+## ⚙️ Technologies et versions
 
+| Outil | Version | Rôle |
+|-------|----------|------|
+| Java | 17+ | Langage principal |
+| Maven | 3.9+ | Gestion des dépendances |
+| Selenium | 4.34.0 | Automatisation du navigateur |
+| TestNG | 7.11.0 | Framework de test |
+| POM (Page Object Model) | — | Architecture de séparation des pages |
+| Chrome / Firefox / Edge | latest | Navigateurs supportés |
 
-Exemple d’ajout et suppression d’une tâche dans la ToDo App.
+---
 
-⚙️ Technologies utilisées
-Outil	Version	Rôle
-Java	8+	Langage principal
-Selenium WebDriver	4.34.0	Automatisation du navigateur
-TestNG	7.11.0	Framework de test
-Maven	3.9+	Gestion des dépendances et build
-Page Object Model (POM)	—	Architecture de conception
-Properties File	—	Gestion centralisée de la configuration
-Chrome / Firefox / Edge	latest	Navigateurs supportés
-🏗️ Architecture du framework
+## 🗂️ Structure du projet
+
+```
 selenium-testNG/
 │
 ├── pom.xml                        # Dépendances Maven
@@ -44,37 +46,38 @@ selenium-testNG/
 ├── test-output/                    # Rapports TestNG HTML
 └── target/                         # Dossier de build Maven
 
-⚙️ Configuration et exécution
-🧩 Prérequis
+---
 
-Java JDK 8 ou supérieur
+## 🧩 Installation
 
-Apache Maven
+1. **Cloner le projet :**
+   ```bash
+   git clone https://github.com/<ton-repo>/todo-automation.git
+   cd todo-automation
+   ```
 
-Google Chrome ou Edge
+2. **Importer dans ton IDE préféré (Eclipse / IntelliJ)**  
+   Sélectionne : `Import as Maven Project`
 
-IDE Java (Eclipse ou IntelliJ IDEA)
+3. **Vérifie les dépendances :**
+   ```bash
+   mvn clean install
+   ```
 
-🧭 Cloner le projet
-git clone https://github.com/<votre-utilisateur>/selenium-testNG.git
-cd selenium-testNG
+---
 
-⚙️ Configurer env-config.properties
-url=https://todomvc.com/examples/react
-browser=chrome  # Options: chrome, firefox, edge
-todo1=Adopter de bonnes pratiques de test
+## 🚀 Exécution des tests
 
-▶️ Exécution des tests
-Depuis Eclipse / IntelliJ
+### ➤ Depuis Eclipse / IntelliJ
+- Clique droit sur `testng.xml` → **Run As → TestNG Suite**
 
-Clic droit sur testng.xml
-
-Sélectionner Run As → TestNG Suite
-
-Depuis la ligne de commande
+### ➤ Depuis la ligne de commande
+```bash
 mvn clean test -DsuiteXmlFile=testng.xml
+```
 
-Exemple de fichier testng.xml
+### ➤ Exemple de fichier `testng.xml`
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="TodoSuite">
@@ -85,30 +88,31 @@ Exemple de fichier testng.xml
         </classes>
     </test>
 </suite>
+```
 
-🧱 Exemple d’architecture POM
+---
 
-BasePage.java
+## 🧱 Exemple d’architecture POM
 
-Initialise le WebDriver en fonction du navigateur
+### `BasePage.java`
+- Initialise le WebDriver en fonction du navigateur.
+- Charge les propriétés depuis `env-config.properties`.
 
-Charge les propriétés depuis env-config.properties
+### `Setup.java`
+- Configure l’environnement avant chaque test (`@BeforeMethod`).
+- Ferme le navigateur après chaque test (`@AfterMethod`).
 
-Setup.java
+### `TodoPage.java`
+- Contient les localisateurs et les actions (ajouter un todo, vérifier un todo).
 
-Configure l’environnement avant chaque test (@BeforeMethod)
+### `TodoTest.java`
+- Teste l’ajout d’un élément todo et vérifie son affichage.
 
-Ferme le navigateur après chaque test (@AfterMethod)
+---
 
-TodoPage.java
+## ✅ Exemple de test exécuté
 
-Contient les localisateurs et les actions (ajouter un todo, vérifier un todo)
-
-TodoTest.java
-
-Teste l’ajout d’un élément todo et vérifie son affichage
-
-✅ Exemple de test exécuté
+```java
 @Test
 public void testAddTodo() {
     todoPage = new TodoPage();
@@ -116,74 +120,64 @@ public void testAddTodo() {
     todoPage.addTodo(newTodo);
     Assert.assertTrue(todoPage.isTodoAdded(newTodo), "Todo item was not added!");
 }
-
+```
 
 Résultat attendu :
-
+```
 [INFO] Test Passed: Todo item was successfully added.
+```
 
-🧠 Bonnes pratiques
+## 🔁 Cycle de vie TestNG
 
-Utiliser le pattern POM pour séparer la logique de test et les interactions UI
+@BeforeMethod : démarre le navigateur et ouvre l’application
 
-Centraliser les propriétés dans env-config.properties
+@Test : exécute le scénario de test
 
-Utiliser des assertions TestNG (Assert.assertTrue, etc.)
+@AfterMethod : nettoie l’environnement ou ferme le navigateur
 
-Exécuter les tests sur plusieurs navigateurs via <parameter name="browser">
+---
 
-🧰 Commandes utiles Maven
-Commande	Description
-mvn clean	Supprime les fichiers de build précédents
-mvn test	Exécute les tests définis dans testng.xml
-mvn surefire-report:report	Génère un rapport TestNG HTML
-🔁 Cycle de vie TestNG
-Annotation	Rôle
-@BeforeMethod	Lance le navigateur et ouvre l’application
-@Test	Exécute le scénario de test
-@AfterMethod	Ferme le navigateur et nettoie l’environnement
-📊 Rapports d’exécution
+## 📊 Rapports d’exécution
 
-Les rapports TestNG sont générés automatiquement :
-test-output/index.html
+Les rapports TestNG sont automatiquement générés dans :
+`test-output/index.html`
 
-Ils contiennent :
+Ils affichent :
 
-✅ Tests réussis / ❌ échoués
+* ✅ Tests réussis / ❌ échoués
+* ⏱️ Temps d’exécution
+* ⚙️ Stacktrace en cas d’erreur
+* 📚 Arborescence des classes et méthodes testées
 
-⏱️ Temps d’exécution
+---
 
-⚙️ Stacktrace en cas d’erreur
+## 🧠 Bonnes pratiques
 
-📚 Arborescence des classes et méthodes testées
+- Utiliser **le pattern POM** pour séparer la logique de test et les interactions UI.
+- Centraliser les propriétés dans `env-config.properties`.
+- Utiliser des **assertions TestNG** (`Assert.assertTrue`, etc.).
+- Exécuter les tests sur plusieurs navigateurs via `<parameter name="browser">`.
 
-🔄 Intégration Continue (CI/CD)
+---
 
-Ce framework peut être intégré dans une pipeline CI/CD :
+## 🧰 Commandes utiles Maven
 
-Jenkins : exécution automatique à chaque commit
+| Commande | Description |
+|-----------|-------------|
+| `mvn clean` | Supprime les fichiers de build précédents |
+| `mvn test` | Exécute les tests définis dans `testng.xml` |
+| `mvn surefire-report:report` | Génère un rapport TestNG HTML |
 
-GitHub Actions : validation avant merge
-
-Allure Reports (optionnel) : rapports enrichis avec captures d’écran
-
-🔮 Évolutions futures
-
-Ajout du support Allure Report (HTML + screenshots)
-
-Exécution parallèle via Docker + Selenium Grid
-
-Extension vers les tests API avec RestAssured
-
-Ajout de DataProvider TestNG pour tests paramétrés
-
-👩‍💻 Auteur
+---
+## 👩‍💻 Auteur
 
 Rahma Louati
-Software QA Engineer – Tests manuels & automatisés
+ |Software QA Engineer – Test manuel & automatisé|
 
 
-🧾 Licence
+## 📄 Licence
 
-Ce projet est open-source, librement utilisable à des fins pédagogiques et professionnelles.
+Ce projet est open-source, librement réutilisable pour l’apprentissage et la pratique du test automatisé avec Selenium + TestNG.
+
+---
 
