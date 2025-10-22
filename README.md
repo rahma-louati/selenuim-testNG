@@ -1,4 +1,4 @@
-# 🚀  TodoMVC Automation Project (Selenium + TestNG + POM)
+# 🚀  Automation Project (Selenium + TestNG + POM)
 
 ## 📋 Description
 
